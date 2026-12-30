@@ -1,0 +1,722 @@
+{
+ "spec_hash": "188a9144b689",
+ "watchlist": [
+  {
+   "market": "BTC",
+   "tf": "4h",
+   "method": "donchian_20",
+   "trades": 72,
+   "wins": 29,
+   "losses": 43,
+   "win_rate": 0.4027777777777778,
+   "win_rate_ci": [
+    0.2972111115210491,
+    0.5181932831504844
+   ],
+   "avg_win_r": 1.4289909715539106,
+   "avg_loss_r": -1.0063859462474338,
+   "profit_factor": 0.9576227695627514,
+   "gross_expectancy_r": 0.011005175916548569,
+   "expectancy_r": -0.02547024324411446,
+   "expectancy_ci": [
+    -0.35532201966881694,
+    0.2945010063257422
+   ],
+   "p_value_gt0": 0.569,
+   "cost_r_mean": 0.03870466296747012,
+   "funding_r_mean": -0.0022292438068070614,
+   "max_consecutive_losses": 10,
+   "ambiguous_bars": 0,
+   "tstat": -0.17785172389798642,
+   "total_return": -0.010423967447457994,
+   "cagr": -0.010481097743900714,
+   "max_drawdown": -0.06663004245271209,
+   "sharpe": -0.18635618047601504,
+   "sortino": -0.2848428343692874,
+   "calmar": -0.15730288257491715,
+   "verdict": "INCONCLUSIVE",
+   "holm_p": 1
+  },
+  {
+   "market": "BTC",
+   "tf": "4h",
+   "method": "taker_imbalance_z2",
+   "trades": 31,
+   "wins": 13,
+   "losses": 18,
+   "win_rate": 0.41935483870967744,
+   "win_rate_ci": [
+    0.2641554306731223,
+    0.5923373750463029
+   ],
+   "avg_win_r": 1.457896160003707,
+   "avg_loss_r": -1.0366221556946347,
+   "profit_factor": 1.015726895921458,
+   "gross_expectancy_r": 0.04838709677419338,
+   "expectancy_r": 0.009466170243379446,
+   "expectancy_ci": [
+    -0.35933096700893924,
+    0.4020869658123524
+   ],
+   "p_value_gt0": 0.449,
+   "cost_r_mean": 0.04025613961920949,
+   "funding_r_mean": -0.001335213088395549,
+   "max_consecutive_losses": 5,
+   "ambiguous_bars": 0,
+   "tstat": 0.04211409407350685,
+   "total_return": 0.0008811049465067278,
+   "cagr": 0.0008859616690644057,
+   "max_drawdown": -0.029650751552145804,
+   "sharpe": 0.04286768530466227,
+   "sortino": 0.06689522751433011,
+   "calmar": 0.029879905995174993,
+   "verdict": "INCONCLUSIVE",
+   "holm_p": 1
+  },
+  {
+   "market": "BTC",
+   "tf": "4h",
+   "method": "choch",
+   "trades": 41,
+   "wins": 15,
+   "losses": 26,
+   "win_rate": 0.36585365853658536,
+   "win_rate_ci": [
+    0.23589831019689447,
+    0.5187929891208799
+   ],
+   "avg_win_r": 1.3809254197411285,
+   "avg_loss_r": -1.036401932934803,
+   "profit_factor": 0.7687053804524895,
+   "gross_expectancy_r": -0.11602656922598535,
+   "expectancy_r": -0.15201387707775482,
+   "expectancy_ci": [
+    -0.44078006197230596,
+    0.1284455193505365
+   ],
+   "p_value_gt0": 0.8355,
+   "cost_r_mean": 0.041103228936110424,
+   "funding_r_mean": -0.005115921084340966,
+   "max_consecutive_losses": 4,
+   "ambiguous_bars": 0,
+   "tstat": -0.8149519239539478,
+   "total_return": -0.03138430960977068,
+   "cagr": -0.031554468698449245,
+   "max_drawdown": -0.04066106358147725,
+   "sharpe": -0.8436508585968604,
+   "sortino": -1.206849866323591,
+   "calmar": -0.7760364810728555,
+   "verdict": "INCONCLUSIVE",
+   "holm_p": 1
+  },
+  {
+   "market": "BTC",
+   "tf": "4h",
+   "method": "mss",
+   "trades": 24,
+   "wins": 10,
+   "losses": 14,
+   "win_rate": 0.4166666666666667,
+   "win_rate_ci": [
+    0.24467602609811764,
+    0.6116533413477124
+   ],
+   "avg_win_r": 1.351848987602113,
+   "avg_loss_r": -1.0350516519106354,
+   "profit_factor": 0.9329065056157833,
+   "gross_expectancy_r": -0.0039670509868444115,
+   "expectancy_r": -0.04050971878032353,
+   "expectancy_ci": [
+    -0.41043528488983344,
+    0.31135775102423263
+   ],
+   "p_value_gt0": 0.5655,
+   "cost_r_mean": 0.03818739577159664,
+   "funding_r_mean": -0.0016447279781175337,
+   "max_consecutive_losses": 4,
+   "ambiguous_bars": 0,
+   "tstat": -0.1625499853220148,
+   "total_return": -0.00527572251592745,
+   "cagr": -0.005304712624351837,
+   "max_drawdown": -0.020436267323483137,
+   "sharpe": -0.16618426029249359,
+   "sortino": -0.2516991173510441,
+   "calmar": -0.25957346027942385,
+   "verdict": "INSUFFICIENT_SAMPLE",
+   "holm_p": 1
+  }
+ ],
+ "transfer_gold_perp": [
+  {
+   "market": "XAU_PERP",
+   "tf": "4h",
+   "method": "donchian_20",
+   "trades": 74,
+   "wins": 28,
+   "losses": 46,
+   "win_rate": 0.3783783783783784,
+   "win_rate_ci": [
+    0.2764753469106077,
+    0.4922854102398646
+   ],
+   "avg_win_r": 1.3383949076958133,
+   "avg_loss_r": -1.045986459599688,
+   "profit_factor": 0.7788582287364729,
+   "gross_expectancy_r": -0.06585007683348348,
+   "expectancy_r": -0.1437881044067956,
+   "expectancy_ci": [
+    -0.4212923491960288,
+    0.12670550147981943
+   ],
+   "p_value_gt0": 0.8285,
+   "cost_r_mean": 0.07363939920018396,
+   "funding_r_mean": 0.004298628373128145,
+   "max_consecutive_losses": 9,
+   "ambiguous_bars": 0,
+   "tstat": -1.0475478016586708,
+   "total_return": -0.05303407788039893,
+   "cagr": -0.05331834500938293,
+   "max_drawdown": -0.1023031342691062,
+   "sharpe": -1.0599336042368732,
+   "sortino": -1.487602966228055,
+   "calmar": -0.5211799754749465,
+   "verdict": "INCONCLUSIVE"
+  },
+  {
+   "market": "PAXG",
+   "tf": "4h",
+   "method": "donchian_20",
+   "trades": 72,
+   "wins": 32,
+   "losses": 40,
+   "win_rate": 0.4444444444444444,
+   "win_rate_ci": [
+    0.33539070561321394,
+    0.559126091341948
+   ],
+   "avg_win_r": 1.2327209729080708,
+   "avg_loss_r": -1.1456420539641392,
+   "profit_factor": 0.8608070687647137,
+   "gross_expectancy_r": 0.0747751940112959,
+   "expectancy_r": -0.08859181979871264,
+   "expectancy_ci": [
+    -0.4138219030067388,
+    0.2675910702822024
+   ],
+   "p_value_gt0": 0.689,
+   "cost_r_mean": 0.16336701381000854,
+   "funding_r_mean": 0.0,
+   "max_consecutive_losses": 6,
+   "ambiguous_bars": 0,
+   "tstat": -0.6205573076775915,
+   "total_return": -0.0326571288637969,
+   "cagr": -0.032834071265311904,
+   "max_drawdown": -0.11311345866198819,
+   "sharpe": -0.6323973087152508,
+   "sortino": -0.8860301630347814,
+   "calmar": -0.2902755485837319,
+   "verdict": "INCONCLUSIVE"
+  },
+  {
+   "market": "XAU_PERP",
+   "tf": "4h",
+   "method": "taker_imbalance_z2",
+   "trades": 33,
+   "wins": 19,
+   "losses": 14,
+   "win_rate": 0.5757575757575758,
+   "win_rate_ci": [
+    0.4080726333731245,
+    0.7276440336658979
+   ],
+   "avg_win_r": 1.3795929195431738,
+   "avg_loss_r": -1.1350056272368279,
+   "profit_factor": 1.6495994659348128,
+   "gross_expectancy_r": 0.4393939393939413,
+   "expectancy_r": 0.31279353606074883,
+   "expectancy_ci": [
+    -0.1289420127316338,
+    0.7528836621643363
+   ],
+   "p_value_gt0": 0.0815,
+   "cost_r_mean": 0.0990302480422199,
+   "funding_r_mean": 0.02757015529097252,
+   "max_consecutive_losses": 3,
+   "ambiguous_bars": 0,
+   "tstat": 1.4204523803981879,
+   "total_return": 0.05225103051529345,
+   "cagr": 0.052546349867634845,
+   "max_drawdown": -0.02049899633490626,
+   "sharpe": 1.4047511819430303,
+   "sortino": 2.4298419958681823,
+   "calmar": 2.5633620792525074,
+   "verdict": "INCONCLUSIVE"
+  },
+  {
+   "market": "PAXG",
+   "tf": "4h",
+   "method": "taker_imbalance_z2",
+   "trades": 34,
+   "wins": 10,
+   "losses": 24,
+   "win_rate": 0.29411764705882354,
+   "win_rate_ci": [
+    0.1683463067042242,
+    0.4616890979471443
+   ],
+   "avg_win_r": 1.3460833460710606,
+   "avg_loss_r": -1.1819496950190116,
+   "profit_factor": 0.4745278612334854,
+   "gross_expectancy_r": -0.2647058823529407,
+   "expectancy_r": -0.43841056528663747,
+   "expectancy_ci": [
+    -0.7990233037474064,
+    -0.05619376065987177
+   ],
+   "p_value_gt0": 0.982,
+   "cost_r_mean": 0.17370468293369684,
+   "funding_r_mean": 0.0,
+   "max_consecutive_losses": 11,
+   "ambiguous_bars": 0,
+   "tstat": -2.183446460787181,
+   "total_return": -0.0724212440614499,
+   "cagr": -0.07280536903484258,
+   "max_drawdown": -0.09064663655414995,
+   "sharpe": -2.086892293548673,
+   "sortino": -2.5771376528014,
+   "calmar": -0.8031778321013658,
+   "verdict": "NEGATIVE"
+  },
+  {
+   "market": "XAU_PERP",
+   "tf": "4h",
+   "method": "choch",
+   "trades": 37,
+   "wins": 18,
+   "losses": 19,
+   "win_rate": 0.4864864864864865,
+   "win_rate_ci": [
+    0.3344640430301664,
+    0.6410510333438121
+   ],
+   "avg_win_r": 1.2742811901612592,
+   "avg_loss_r": -1.0184983675347652,
+   "profit_factor": 1.1852878684745987,
+   "gross_expectancy_r": 0.16526452105409467,
+   "expectancy_r": 0.09690790377681431,
+   "expectancy_ci": [
+    -0.19370918340212315,
+    0.39333503790274604
+   ],
+   "p_value_gt0": 0.244,
+   "cost_r_mean": 0.07631341087755633,
+   "funding_r_mean": -0.007956793600276008,
+   "max_consecutive_losses": 3,
+   "ambiguous_bars": 0,
+   "tstat": 0.4938155810924801,
+   "total_return": 0.01743350530726362,
+   "cagr": 0.017530394732407695,
+   "max_drawdown": -0.026498755969561527,
+   "sharpe": 0.49979456196021294,
+   "sortino": 0.7949183906490318,
+   "calmar": 0.6615553859413035,
+   "verdict": "INCONCLUSIVE"
+  },
+  {
+   "market": "PAXG",
+   "tf": "4h",
+   "method": "choch",
+   "trades": 35,
+   "wins": 15,
+   "losses": 20,
+   "win_rate": 0.42857142857142855,
+   "win_rate_ci": [
+    0.2798456817718068,
+    0.5914258885602508
+   ],
+   "avg_win_r": 1.1834433510312516,
+   "avg_loss_r": -1.1281371471433488,
+   "profit_factor": 0.7867682715004655,
+   "gross_expectancy_r": 0.021627542126361962,
+   "expectancy_r": -0.13745979078280565,
+   "expectancy_ci": [
+    -0.5144565919570231,
+    0.23065924096577675
+   ],
+   "p_value_gt0": 0.764,
+   "cost_r_mean": 0.1590873329091676,
+   "funding_r_mean": 0.0,
+   "max_consecutive_losses": 5,
+   "ambiguous_bars": 0,
+   "tstat": -0.6800523122817723,
+   "total_return": -0.024369685021138232,
+   "cagr": -0.024502294753485643,
+   "max_drawdown": -0.0504745646202408,
+   "sharpe": -0.6696441678121587,
+   "sortino": -0.8966382938572993,
+   "calmar": -0.4854384567323237,
+   "verdict": "INCONCLUSIVE"
+  },
+  {
+   "market": "XAU_PERP",
+   "tf": "4h",
+   "method": "mss",
+   "trades": 25,
+   "wins": 11,
+   "losses": 14,
+   "win_rate": 0.44,
+   "win_rate_ci": [
+    0.26665638881067344,
+    0.6293266813020123
+   ],
+   "avg_win_r": 1.2925992061905285,
+   "avg_loss_r": -0.9810947464583587,
+   "profit_factor": 1.035184079491909,
+   "gross_expectancy_r": 0.06508377257289029,
+   "expectancy_r": 0.019330592707151584,
+   "expectancy_ci": [
+    -0.3523748340486879,
+    0.39150935784088325
+   ],
+   "p_value_gt0": 0.466,
+   "cost_r_mean": 0.07173042912799217,
+   "funding_r_mean": -0.025977249262253463,
+   "max_consecutive_losses": 4,
+   "ambiguous_bars": 0,
+   "tstat": 0.08165966138367632,
+   "total_return": 0.0019984320275465706,
+   "cagr": 0.0020094537276347246,
+   "max_drawdown": -0.026475015199458385,
+   "sharpe": 0.08344683699741068,
+   "sortino": 0.12887914102250528,
+   "calmar": 0.07590000279493071,
+   "verdict": "INSUFFICIENT_SAMPLE"
+  },
+  {
+   "market": "PAXG",
+   "tf": "4h",
+   "method": "mss",
+   "trades": 28,
+   "wins": 12,
+   "losses": 16,
+   "win_rate": 0.42857142857142855,
+   "win_rate_ci": [
+    0.26508547124123694,
+    0.6092921437253123
+   ],
+   "avg_win_r": 1.135785928784591,
+   "avg_loss_r": -1.100384819920663,
+   "profit_factor": 0.7741286785925131,
+   "gross_expectancy_r": 0.009177284800809319,
+   "expectancy_r": -0.1420259276184112,
+   "expectancy_ci": [
+    -0.5817607104442143,
+    0.258478788099455
+   ],
+   "p_value_gt0": 0.75,
+   "cost_r_mean": 0.15120321241922047,
+   "funding_r_mean": 0.0,
+   "max_consecutive_losses": 5,
+   "ambiguous_bars": 0,
+   "tstat": -0.643302003378744,
+   "total_return": -0.020145668955127927,
+   "cagr": -0.020255532593883352,
+   "max_drawdown": -0.04671122949723716,
+   "sharpe": -0.630399045406777,
+   "sortino": -0.8361610553807435,
+   "calmar": -0.4336330431011543,
+   "verdict": "INSUFFICIENT_SAMPLE"
+  }
+ ],
+ "daily": {
+  "BTC": {
+   "buy_hold": {
+    "total_return": -0.46827119243627,
+    "cagr": -0.4701183975981451,
+    "max_drawdown": -0.5683335404691168,
+    "sharpe": -1.029905196902552,
+    "sortino": -1.3759328047371984,
+    "calmar": -0.8271874948821384,
+    "sharpe_ci": [
+     -3.2644002504485234,
+     1.0285552378001004
+    ],
+    "p_value_gt0": 0.825,
+    "days": 363,
+    "p_beats_voltarget_hold": 0.8095
+   },
+   "buy_hold_voltarget": {
+    "total_return": -0.26111554533329984,
+    "cagr": -0.26234645596344686,
+    "max_drawdown": -0.3311691839314276,
+    "sharpe": -1.2174060591485536,
+    "sortino": -1.600023342727016,
+    "calmar": -0.7921825722098851,
+    "sharpe_ci": [
+     -3.8253452229421527,
+     1.281295309109788
+    ],
+    "p_value_gt0": 0.831,
+    "days": 363,
+    "p_beats_voltarget_hold": 1.0
+   },
+   "tsmom_ensemble_ls": {
+    "total_return": 0.13900112532695763,
+    "cagr": 0.13981818354066067,
+    "max_drawdown": -0.1277681258160328,
+    "sharpe": 0.8131853624192436,
+    "sortino": 1.256632243837323,
+    "calmar": 1.0943119236324885,
+    "sharpe_ci": [
+     -1.0638100093932672,
+     2.9160997957894543
+    ],
+    "p_value_gt0": 0.227,
+    "days": 363,
+    "p_beats_voltarget_hold": 0.1745
+   },
+   "tsmom_ensemble_long": {
+    "total_return": 0.010734757728900979,
+    "cagr": 0.010794220470637717,
+    "max_drawdown": -0.0533180326799213,
+    "sharpe": 0.18141095127207357,
+    "sortino": 0.2999796751150199,
+    "calmar": 0.20244971406648773,
+    "sharpe_ci": [
+     -1.151821055362493,
+     1.8715542381269188
+    ],
+    "p_value_gt0": 0.4575,
+    "days": 363,
+    "p_beats_voltarget_hold": 0.135
+   }
+  },
+  "PAXG": {
+   "buy_hold": {
+    "total_return": -0.18713670079940392,
+    "cagr": -0.18806409994768858,
+    "max_drawdown": -0.3638163296610105,
+    "sharpe": -0.5523367207966587,
+    "sortino": -0.742573822616005,
+    "calmar": -0.516920447531641,
+    "sharpe_ci": [
+     -2.2554135473087302,
+     1.1707757379823651
+    ],
+    "p_value_gt0": 0.7365,
+    "days": 363,
+    "p_beats_voltarget_hold": 0.621
+   },
+   "buy_hold_voltarget": {
+    "total_return": -0.14968309266211166,
+    "cagr": -0.1504423987703979,
+    "max_drawdown": -0.32442171358768723,
+    "sharpe": -0.641499232948902,
+    "sortino": -0.8922633061873735,
+    "calmar": -0.46372481393646037,
+    "sharpe_ci": [
+     -2.621165636107771,
+     1.5246489639640612
+    ],
+    "p_value_gt0": 0.726,
+    "days": 363,
+    "p_beats_voltarget_hold": 1.0
+   },
+   "tsmom_ensemble_ls": {
+    "total_return": 0.20392625444326895,
+    "cagr": 0.20515792745696038,
+    "max_drawdown": -0.15016979497066707,
+    "sharpe": 1.1290971128761609,
+    "sortino": 1.6880271743205966,
+    "calmar": 1.3661730542885422,
+    "sharpe_ci": [
+     -0.7380663158290882,
+     3.2826192208308753
+    ],
+    "p_value_gt0": 0.134,
+    "days": 363,
+    "p_beats_voltarget_hold": 0.098
+   },
+   "tsmom_ensemble_long": {
+    "total_return": 0.10946588089682052,
+    "cagr": 0.1101010482400222,
+    "max_drawdown": -0.11852739586728955,
+    "sharpe": 0.936472531608542,
+    "sortino": 1.4834581457525133,
+    "calmar": 0.9289080168714582,
+    "sharpe_ci": [
+     -1.1567191408376212,
+     3.689964530472501
+    ],
+    "p_value_gt0": 0.243,
+    "days": 363,
+    "p_beats_voltarget_hold": 0.053
+   }
+  }
+ },
+ "volatility": {
+  "BTC": {
+   "har": {
+    "qlike": 0.36942707528089264,
+    "corr_log": 0.624161005876328
+   },
+   "garch": {
+    "qlike": 0.45621405827067274,
+    "corr_log": 0.49295391868952315
+   },
+   "naive_yesterday": {
+    "qlike": 0.5980583632453077,
+    "corr_log": 0.5772975534992176
+   },
+   "ewma_094": {
+    "qlike": 0.46599649500394186,
+    "corr_log": 0.5071289511301739
+   },
+   "constant": {
+    "qlike": 0.683287288639792,
+    "corr_log": 0.17564401365196977
+   },
+   "_autocorr": {
+    "returns_lag1": -0.06437985782969541,
+    "abs_returns_lag1": 0.1730859733162434,
+    "abs_returns_lag10": 0.07355196156466443,
+    "bar_95pct": 0.03878337726898484
+   }
+  },
+  "PAXG": {
+   "har": {
+    "qlike": 0.3490965623373334,
+    "corr_log": 0.5292394676447555
+   },
+   "garch": {
+    "qlike": 0.5807577994811701,
+    "corr_log": 0.3248732475575837
+   },
+   "naive_yesterday": {
+    "qlike": 0.5919392962659934,
+    "corr_log": 0.4903478484416083
+   },
+   "ewma_094": {
+    "qlike": 0.7787603752904293,
+    "corr_log": 0.3109743627028415
+   },
+   "constant": {
+    "qlike": 0.6832993614130112,
+    "corr_log": -0.008959156590689347
+   },
+   "_autocorr": {
+    "returns_lag1": -0.021967607232335346,
+    "abs_returns_lag1": 0.20231335328216732,
+    "abs_returns_lag10": 0.07344443662997177,
+    "bar_95pct": 0.040745006746377106
+   }
+  }
+ },
+ "exploratory_gold_cost": [
+  {
+   "cost_bps_per_side": 0,
+   "trades": 167,
+   "win_rate": 0.5029940119760479,
+   "win_rate_ci": [
+    0.42795214338309406,
+    0.5779012367443229
+   ],
+   "gross_expectancy_r": 0.2455722451509649,
+   "expectancy_r": 0.2455722451509649,
+   "expectancy_ci": [
+    0.07444226114279298,
+    0.4254702099037984
+   ],
+   "verdict": "POSITIVE"
+  },
+  {
+   "cost_bps_per_side": 0.5,
+   "trades": 167,
+   "win_rate": 0.5029940119760479,
+   "win_rate_ci": [
+    0.42795214338309406,
+    0.5779012367443229
+   ],
+   "gross_expectancy_r": 0.2455722451509649,
+   "expectancy_r": 0.22533787868330007,
+   "expectancy_ci": [
+    0.05367649195756296,
+    0.40527999603420095
+   ],
+   "verdict": "POSITIVE"
+  },
+  {
+   "cost_bps_per_side": 1,
+   "trades": 167,
+   "win_rate": 0.5029940119760479,
+   "win_rate_ci": [
+    0.42795214338309406,
+    0.5779012367443229
+   ],
+   "gross_expectancy_r": 0.2455722451509649,
+   "expectancy_r": 0.2051035122156352,
+   "expectancy_ci": [
+    0.03331216746768496,
+    0.3850793259514411
+   ],
+   "verdict": "POSITIVE"
+  },
+  {
+   "cost_bps_per_side": 2,
+   "trades": 167,
+   "win_rate": 0.5029940119760479,
+   "win_rate_ci": [
+    0.42795214338309406,
+    0.5779012367443229
+   ],
+   "gross_expectancy_r": 0.2455722451509649,
+   "expectancy_r": 0.16463477928030562,
+   "expectancy_ci": [
+    -0.007792686300328834,
+    0.3445726970133318
+   ],
+   "verdict": "INCONCLUSIVE"
+  },
+  {
+   "cost_bps_per_side": 3.5,
+   "trades": 167,
+   "win_rate": 0.5029940119760479,
+   "win_rate_ci": [
+    0.42795214338309406,
+    0.5779012367443229
+   ],
+   "gross_expectancy_r": 0.2455722451509649,
+   "expectancy_r": 0.1039316798773111,
+   "expectancy_ci": [
+    -0.06929375297833065,
+    0.28256456645701034
+   ],
+   "verdict": "INCONCLUSIVE"
+  },
+  {
+   "cost_bps_per_side": 6.2,
+   "trades": 167,
+   "win_rate": 0.5029940119760479,
+   "win_rate_ci": [
+    0.42795214338309406,
+    0.5779012367443229
+   ],
+   "gross_expectancy_r": 0.2455722451509649,
+   "expectancy_r": -0.005333899048078969,
+   "expectancy_ci": [
+    -0.1799689140127841,
+    0.17447129789892885
+   ],
+   "verdict": "INCONCLUSIVE"
+  }
+ ],
+ "exploratory_paxg_2026_zero_cost": {
+  "trades": 271,
+  "win_rate": 0.46494464944649444,
+  "expectancy_r": 0.14617088218244567,
+  "expectancy_ci": [
+   -0.016109247691879405,
+   0.3105299896302615
+  ]
+ }
+}

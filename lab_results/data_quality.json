@@ -1,0 +1,78 @@
+{
+ "BTC": {
+  "bars": 245280,
+  "start": "2020-01-01 00:00:00+00:00",
+  "end": "2026-12-29 23:45:00+00:00",
+  "tz": "UTC",
+  "duplicates": 0,
+  "monotonic": true,
+  "off_grid": 0,
+  "nan_rows": 0,
+  "ohlc_violations": 0,
+  "missing_bars": 0,
+  "gap_events": 0,
+  "largest_gap": "0",
+  "zero_volume_bars": 15,
+  "flat_bars_pct": 0.006,
+  "extreme_moves_gt_20sd": 11,
+  "rows_removed": 0,
+  "flat_pct_by_year": {
+   "2020": 0.0,
+   "2021": 0.01,
+   "2022": 0.01,
+   "2023": 0.01,
+   "2024": 0.01,
+   "2025": 0.0,
+   "2026": 0.0
+  }
+ },
+ "XAU_PERP": {
+  "bars": 36832,
+  "start": "2025-12-11 08:00:00+00:00",
+  "end": "2026-12-29 23:45:00+00:00",
+  "tz": "UTC",
+  "duplicates": 0,
+  "monotonic": true,
+  "off_grid": 0,
+  "nan_rows": 0,
+  "ohlc_violations": 0,
+  "missing_bars": 0,
+  "gap_events": 0,
+  "largest_gap": "0",
+  "zero_volume_bars": 25,
+  "flat_bars_pct": 0.155,
+  "extreme_moves_gt_20sd": 2,
+  "rows_removed": 0,
+  "flat_pct_by_year": {
+   "2025": 2.87,
+   "2026": 0.0
+  }
+ },
+ "PAXG": {
+  "bars": 222099,
+  "start": "2020-08-28 12:00:00+00:00",
+  "end": "2026-12-29 23:45:00+00:00",
+  "tz": "UTC",
+  "duplicates": 0,
+  "monotonic": true,
+  "off_grid": 0,
+  "nan_rows": 0,
+  "ohlc_violations": 0,
+  "missing_bars": 93,
+  "gap_events": 10,
+  "largest_gap": "0 days 04:45:00",
+  "zero_volume_bars": 1280,
+  "flat_bars_pct": 1.744,
+  "extreme_moves_gt_20sd": 7,
+  "rows_removed": 0,
+  "flat_pct_by_year": {
+   "2020": 19.23,
+   "2021": 0.37,
+   "2022": 2.37,
+   "2023": 1.5,
+   "2024": 0.19,
+   "2025": 0.01,
+   "2026": 0.01
+  }
+ }
+}

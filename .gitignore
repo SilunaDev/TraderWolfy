@@ -14,3 +14,7 @@ data/
 !experiment_ledger.csv
 .pytest_cache/
 .coverage
+
+# Research lab: keep source package and evidence, ignore downloaded data
+!astra_lab/data/
+!lab_results/*.csv

@@ -1,0 +1,55 @@
+{
+ "tests": 233,
+ "net_positive_dev": 32,
+ "nominal_p05": 9,
+ "expected_by_chance_p05": 11.65,
+ "fdr_pass": 0,
+ "bonferroni_pass": 0,
+ "candidates": [],
+ "dev_val_rank_corr": 0.15791995188278327,
+ "family_mean": {
+  "baseline": {
+   "gross_expectancy_r_dev": 0.041072933250000006,
+   "expectancy_r_dev": -0.2253963598666667
+  },
+  "derivatives": {
+   "gross_expectancy_r_dev": 0.18310324321666668,
+   "expectancy_r_dev": 0.12861775733333333
+  },
+  "fibonacci": {
+   "gross_expectancy_r_dev": -0.006136040020833333,
+   "expectancy_r_dev": -0.25653044712916667
+  },
+  "orderflow": {
+   "gross_expectancy_r_dev": 0.017077251658333334,
+   "expectancy_r_dev": -0.24091603672499998
+  },
+  "oscillator": {
+   "gross_expectancy_r_dev": -0.07167852073333333,
+   "expectancy_r_dev": -0.302759805975
+  },
+  "smc": {
+   "gross_expectancy_r_dev": -0.026584722186111114,
+   "expectancy_r_dev": -0.27424541526944446
+  },
+  "structure": {
+   "gross_expectancy_r_dev": -0.05250062826470588,
+   "expectancy_r_dev": -0.3113105615411764
+  },
+  "trend": {
+   "gross_expectancy_r_dev": -0.02510820548636364,
+   "expectancy_r_dev": -0.2716585181227273
+  },
+  "volatility": {
+   "gross_expectancy_r_dev": -0.024596573787499996,
+   "expectancy_r_dev": -0.27328127455
+  },
+  "volume": {
+   "gross_expectancy_r_dev": -0.043566589286666665,
+   "expectancy_r_dev": -0.28493452237000005
+  }
+ },
+ "placebo_mean_gross_dev": -0.006382002666666667,
+ "fib_mean_gross_dev": -0.006136040020833331,
+ "fib_placebo_mean_gross_dev": -0.00536905166666667
+}

@@ -1,0 +1,51 @@
+{
+ "watchlist": [
+  {
+   "market": "BTC",
+   "tf": "4h",
+   "method": "donchian_20"
+  },
+  {
+   "market": "BTC",
+   "tf": "4h",
+   "method": "taker_imbalance_z2"
+  },
+  {
+   "market": "BTC",
+   "tf": "4h",
+   "method": "choch"
+  },
+  {
+   "market": "BTC",
+   "tf": "4h",
+   "method": "mss"
+  }
+ ],
+ "daily_rules": [
+  "buy_hold",
+  "buy_hold_voltarget",
+  "tsmom_ensemble_ls",
+  "tsmom_ensemble_long"
+ ],
+ "daily_markets": [
+  "BTC",
+  "PAXG"
+ ],
+ "ml": {
+  "markets": [
+   "BTC",
+   "PAXG"
+  ],
+  "models": [
+   "ensemble_mean"
+  ]
+ },
+ "volatility": "har",
+ "exit": {
+  "stop_atr": 2.5,
+  "tp_r": 1.5,
+  "max_hold": 96
+ },
+ "transfer_market": "XAU_PERP",
+ "spec_hash": "188a9144b689"
+}

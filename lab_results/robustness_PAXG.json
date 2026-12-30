@@ -1,0 +1,45 @@
+{
+ "walk_forward_selection": {
+  "folds": [
+   {
+    "year": 2022,
+    "picked": "dow_theory@4h",
+    "past_t": 1.0870846344594431,
+    "next_year_trades": 31,
+    "next_year_mean_net_r": -0.20043402288498058
+   },
+   {
+    "year": 2023,
+    "picked": "taker_imbalance_z2@4h",
+    "past_t": 0.5741195052455902,
+    "next_year_trades": 25,
+    "next_year_mean_net_r": -0.218036779076701
+   },
+   {
+    "year": 2024,
+    "picked": "sma_50_200@4h",
+    "past_t": 0.13370814939774994,
+    "next_year_trades": 11,
+    "next_year_mean_net_r": 0.02759431569706923
+   },
+   {
+    "year": 2025,
+    "picked": "taker_imbalance_z2@4h",
+    "past_t": 0.575422456560557,
+    "next_year_trades": 28,
+    "next_year_mean_net_r": -0.02010415786398364
+   }
+  ],
+  "pooled_trades": 95,
+  "pooled_mean_net_r": -0.1255131908829021,
+  "ci": [
+   -0.3445881555586207,
+   0.09767315953708895
+  ]
+ },
+ "pbo": {
+  "probability_of_backtest_overfitting": 0.0010822510822510823,
+  "strategies": 74,
+  "splits": 924
+ }
+}

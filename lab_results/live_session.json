@@ -1,0 +1,77 @@
+{
+ "kind": "live forward paper test, virtual funds, read-only",
+ "first_log_line": "2026-12-30 17:59:10 local (UTC+5:30)",
+ "last_log_line": "2026-12-30 18:34:11 local (UTC+5:30)",
+ "requested_minutes": 35,
+ "events": {
+  "CLOCK_SKEW": 1,
+  "Websocket": 2,
+  "CONNECTED": 2,
+  "BAR_CLOSED": 6,
+  "PAPER_SIGNAL": 1,
+  "STOPPED": 1
+ },
+ "signals": [
+  {
+   "strategy": "astra_v1",
+   "market": "XAU_PERP",
+   "bar_ts": 1798632900000,
+   "side": -1,
+   "close": 3534.17,
+   "stop_dist": 12.935155879338641,
+   "observed_at": "2026-12-30T12:30:00+00:00",
+   "version": "2.0.0-research"
+  }
+ ],
+ "signal_check": {
+  "logged": 1,
+  "recomputed_match": 1
+ },
+ "trades": [
+  {
+   "i": 19199,
+   "entry_i": 19200,
+   "exit_i": 19201,
+   "side": -1,
+   "entry": 3534.17,
+   "stop": 3547.1051558793,
+   "target": 3514.767266181,
+   "exit": 3534.39,
+   "why": 9,
+   "ambiguous": 0,
+   "risk_pct": 0.0036600265,
+   "gross_r": -0.0170079125,
+   "cost_r": 0.3388059055,
+   "funding_r": 0.0,
+   "net_r": -0.355813818,
+   "mae_r": 0.3355197294,
+   "mfe_r": 0.0773086934,
+   "signal_time": "2026-12-30T12:15:00.000Z",
+   "entry_time": "2026-12-30T12:30:00.000Z",
+   "exit_time": "2026-12-30T12:45:00.000Z",
+   "reason": "END_OF_DATA",
+   "strategy": "astra_v1",
+   "market": "XAU_PERP"
+  }
+ ],
+ "book_all_live_sessions": [
+  {
+   "market": "BTC",
+   "minutes": 39,
+   "spread": 0.020548257453817095,
+   "imb": -0.039714049086637046,
+   "depth": 491170.1790041374,
+   "samples": 4495
+  },
+  {
+   "market": "XAU_PERP",
+   "minutes": 39,
+   "spread": 0.028363048415939885,
+   "imb": -0.08547483996991481,
+   "depth": 732362.9127291646,
+   "samples": 4232
+  }
+ ],
+ "note": "A session started 17:55 local received no candles because of a wrong websocket route; it was stopped and the bug fixed. The sample is far too small to judge any strategy. The one trade was still open when the session ended: END_OF_DATA is a mark at the last price, not a result.",
+ "closed_trades": 0
+}

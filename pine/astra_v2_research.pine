@@ -1,0 +1,163 @@
+//@version=6
+indicator("ASTRA v2 [Research]", shorttitle="ASTRA v2", overlay=true, max_labels_count=300, max_bars_back=5000)
+// Same ENTRY rules as astra_indicator.pine v1.0, with corrected bookkeeping. This does NOT add an edge: see docs/lab/RESEARCH_REPORT.md.
+// Fixed: (1) an open trade is never replaced, so no result disappears; (2) nothing is judged on the signal bar;
+// (3) entry is the next bar's open; (4) if one bar touches stop and target, it counts as a stop; (5) costs are deducted;
+// (6) win rate uses closed trades only and shows its 95% range; (7) signals and alerts fire on confirmed bars only.
+
+g1 = "Signal", g2 = "Risk and costs", g3 = "Display"
+i_floor = input.float(75, "Score floor", minval=0, maxval=100, group=g1)
+i_cool = input.int(5, "Cooldown (bars)", minval=0, group=g1)
+i_htf1 = input.timeframe("60", "Higher timeframe 1", group=g1)
+i_htf2 = input.timeframe("240", "Higher timeframe 2", group=g1)
+i_stop = input.float(2.5, "Stop (ATR)", minval=0.5, step=0.1, group=g2)
+i_rr = input.float(1.5, "Target (R)", minval=0.5, step=0.1, group=g2)
+i_hold = input.int(96, "Time exit (bars)", minval=1, group=g2)
+i_cost = input.float(5.0, "Cost per side (basis points)", minval=0, step=0.1, group=g2, tooltip="Commission + half the spread + slippage. 1 basis point = 0.01%. Use your own broker's numbers: this decides the result.")
+i_from = input.time(timestamp("2026-09-17 00:00"), "Track from", group=g3)
+i_pos = input.string("Top right", "Panel position", options=["Top right", "Bottom right", "Top left", "Bottom left"], group=g3)
+
+clip(float x) => math.max(-1.0, math.min(1.0, x))
+trendScore() =>
+    float a = ta.atr(14)[1]
+    float e20 = ta.ema(close, 20)
+    float e50 = ta.ema(close, 50)
+    float e200 = ta.ema(close, 200)
+    clip(0.4 * clip((e20 - e50) / a) + 0.3 * clip((e50 - e50[5]) / a) + 0.3 * math.sign(close - e200))
+
+float A = ta.atr(14)
+float e20 = ta.ema(close, 20)
+float e50 = ta.ema(close, 50)
+float e200 = ta.ema(close, 200)
+float T = trendScore()
+float volp = ta.percentrank(A / close * 100, 100)
+float r = ta.rsi(close, 14)
+[dp, dm, adx] = ta.dmi(14, 14)
+// [1] with lookahead_on returns the last CONFIRMED higher-timeframe value, so this does not repaint
+float h1 = request.security(syminfo.tickerid, i_htf1, trendScore()[1], lookahead=barmerge.lookahead_on)
+float h2 = request.security(syminfo.tickerid, i_htf2, trendScore()[1], lookahead=barmerge.lookahead_on)
+bool disp = math.abs(close - open) >= 0.8 * A and high - low >= 1.2 * A
+bool bullGap = low > high[2] and disp[1]
+bool bearGap = high < low[2] and disp[1]
+
+float sB = close > e20 and e20 > e50 and close > e200 ? 1.0 : close > e50 and close > e200 ? 0.5 : 0.0
+float sS = close < e20 and e20 < e50 and close < e200 ? 1.0 : close < e50 and close < e200 ? 0.5 : 0.0
+float tB = T >= 0.5 ? 1.0 : T >= 0.35 ? 0.5 : 0.0
+float tS = T <= -0.5 ? 1.0 : T <= -0.35 ? 0.5 : 0.0
+float mB = r > 50 and r < 75 ? (r > 60 ? 1.0 : 0.5) : 0.0
+float mS = r < 50 and r > 25 ? (r < 40 ? 1.0 : 0.5) : 0.0
+float vB = adx > 20 and dp > dm ? 1.0 : 0.0
+float vS = adx > 20 and dm > dp ? 1.0 : 0.0
+float qB = 100 * (0.25 * sB + 0.30 * tB + 0.20 * mB + 0.15 * vB + 0.10 * (bullGap ? 1.0 : 0.5))
+float qS = 100 * (0.25 * sS + 0.30 * tS + 0.20 * mS + 0.15 * vS + 0.10 * (bearGap ? 1.0 : 0.5))
+
+float flr = volp < 25 ? i_floor + 10 : i_floor
+int hr = hour(time, "UTC")
+bool base = bar_index >= 600 and volp <= 95 and adx > 18 and disp and hr >= 6 and hr < 21
+bool rawB = base and h1 >= 0.35 and h2 > -0.35 and T >= 0.4 and r < 78 and qB > flr
+bool rawS = base and h1 <= -0.35 and h2 < 0.35 and T <= -0.4 and r > 22 and qS > flr
+
+var int lastSig = -100000
+var int side = 0
+var int pend = 0
+var float pendDist = na
+var float entry = na
+var float stop = na
+var float tgt = na
+var float dist = na
+var int entryBar = na
+var int nWin = 0
+var int nLoss = 0
+var int nSkip = 0
+var float sumR = 0.0
+var float grossR = 0.0
+var string last = "None"
+int sig = 0
+
+if barstate.isconfirmed
+    if (rawB or rawS) and bar_index - lastSig > i_cool
+        sig := rawB ? 1 : -1
+        lastSig := bar_index
+    // 1. A signal from the previous bar fills at this bar's open
+    if pend != 0
+        side := pend
+        pend := 0
+        dist := pendDist
+        entry := open
+        stop := entry - side * dist
+        tgt := entry + side * dist * i_rr
+        entryBar := bar_index
+    // 2. Manage the open trade: gap, then stop, then target, then time
+    if side != 0
+        float px = na
+        bool gap = bar_index > entryBar and (side > 0 ? open <= stop : open >= stop)
+        bool hitS = side > 0 ? low <= stop : high >= stop
+        bool hitT = side > 0 ? high >= tgt : low <= tgt
+        if gap
+            px := open
+        else if hitS
+            px := stop
+        else if hitT
+            px := tgt
+        else if bar_index - entryBar + 1 >= i_hold
+            px := close
+        if not na(px)
+            float gross = side * (px - entry) / dist
+            float net = gross - i_cost / 10000 * (px + entry) / dist
+            grossR += gross
+            sumR += net
+            if net > 0
+                nWin += 1
+            else
+                nLoss += 1
+            last := (net > 0 ? "Win " : "Loss ") + str.tostring(net, "+0.00;-0.00") + "R"
+            label.new(bar_index, side > 0 ? low : high, last, style=side > 0 ? label.style_label_up : label.style_label_down, color=net > 0 ? color.new(color.green, 20) : color.new(color.red, 20), textcolor=color.white, size=size.small)
+            side := 0
+            entry := na
+            stop := na
+            tgt := na
+    // 3. A new signal opens a trade only when flat
+    if sig != 0 and time >= i_from
+        if side == 0
+            pend := sig
+            pendDist := A * i_stop
+        else
+            nSkip += 1
+
+plotshape(sig == 1, "Buy", shape.triangleup, location.belowbar, color.green, size=size.small)
+plotshape(sig == -1, "Sell", shape.triangledown, location.abovebar, color.red, size=size.small)
+plot(entry, "Entry", color.gray, 1, plot.style_linebr)
+plot(stop, "Stop", color.red, 1, plot.style_linebr)
+plot(tgt, "Target", color.green, 1, plot.style_linebr)
+
+int n = nWin + nLoss
+float p = n > 0 ? nWin / float(n) : na
+float z = 1.96
+float den = 1 + z * z / math.max(n, 1)
+float mid = (nz(p) + z * z / (2 * math.max(n, 1))) / den
+float err = z * math.sqrt(nz(p) * (1 - nz(p)) / math.max(n, 1) + z * z / (4 * math.pow(math.max(n, 1), 2))) / den
+float costR = i_cost / 10000 * 2 * close / (A * i_stop)
+float need = (1 + costR) / (1 + i_rr) * 100
+
+string where = i_pos == "Top right" ? position.top_right : i_pos == "Bottom right" ? position.bottom_right : i_pos == "Top left" ? position.top_left : position.bottom_left
+var table tb = table.new(where, 2, 13, bgcolor=color.new(color.black, 10), border_width=1)
+row(int i, string a, string b, color c) =>
+    table.cell(tb, 0, i, a, text_color=color.gray, text_size=size.small, text_halign=text.align_left)
+    table.cell(tb, 1, i, b, text_color=c, text_size=size.small, text_halign=text.align_right)
+if barstate.islast
+    row(0, "ASTRA v2 research", bar_index < 600 ? "Warming up" : "Ready", color.white)
+    row(1, "Trend score", str.tostring(T, "0.00"), color.white)
+    row(2, "Volatility percentile", str.tostring(volp, "0"), color.white)
+    row(3, "Trend agreement, bull / bear", str.tostring(qB, "0") + " / " + str.tostring(qS, "0"), color.white)
+    row(4, "Position", side > 0 ? "Long" : side < 0 ? "Short" : "Flat", color.white)
+    row(5, "Closed trades", str.tostring(n), color.white)
+    row(6, "Wins / losses", str.tostring(nWin) + " / " + str.tostring(nLoss), color.white)
+    row(7, "Win rate (95% range)", n > 0 ? str.tostring(p * 100, "0") + "% (" + str.tostring((mid - err) * 100, "0") + "-" + str.tostring((mid + err) * 100, "0") + "%)" : "-", color.white)
+    row(8, "Break-even win rate now", str.tostring(need, "0") + "%", color.yellow)
+    row(9, "Total before costs", str.tostring(grossR, "+0.0;-0.0") + "R", color.white)
+    row(10, "Total after costs", str.tostring(sumR, "+0.0;-0.0") + "R", sumR > 0 ? color.green : color.red)
+    row(11, "Signals skipped (in trade)", str.tostring(nSkip), color.white)
+    row(12, "Evidence", n < 200 ? "Too few trades to judge" : "See report", color.orange)
+
+if sig != 0
+    alert('{"symbol":"' + syminfo.ticker + '","side":"' + (sig > 0 ? "BUY" : "SELL") + '","close":' + str.tostring(close) + ',"stop_distance":' + str.tostring(A * i_stop) + ',"mode":"paper"}', alert.freq_once_per_bar_close)

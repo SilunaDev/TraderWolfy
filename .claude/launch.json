@@ -1,0 +1,1 @@
+{"version":"0.0.1","configurations":[{"name":"research-dashboard","runtimeExecutable":".venv/Scripts/python.exe","runtimeArgs":["-W","ignore","-m","astra_lab.report.server","--port","8765"],"port":8765}]}

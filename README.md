@@ -4,6 +4,17 @@
 > It is **not** an autonomous trading bot. All thresholds are unvalidated hypotheses.  
 > No profitability is claimed or implied.
 
+## Research lab (v2)
+
+An audit found that v1 has no measurable edge on BTC and that its on-chart statistics are wrong. Read these first:
+
+- [Research report](docs/lab/RESEARCH_REPORT.md)
+- [Why v1 fails](docs/lab/FAILURE_ANALYSIS.md)
+- [Architecture, installation and usage](docs/lab/ARCHITECTURE.md)
+- [Sources and licences](docs/lab/SOURCES.md)
+
+Everything below describes the original v1 system, kept unchanged as the baseline.
+
 ## What It Does
 
 ASTRA FUSION QUANT produces BUY / SELL / STRONG BUY / STRONG SELL / NO TRADE decisions

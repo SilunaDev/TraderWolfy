@@ -1,0 +1,60 @@
+{
+ "BTC": {
+  "annualised_vol_pct": 62.72163133525134,
+  "weekday_vol_pct": 67.14111793324543,
+  "weekend_vol_pct": 49.991944621321274,
+  "weekend_volume_share_pct": 18.442954429034028,
+  "vol_by_session_pct": {
+   "Asia 00-07 UTC": 63.06819922231307,
+   "Europe 07-13 UTC": 62.47361728916074,
+   "US 13-21 UTC": 74.5227614328382,
+   "Late 21-24 UTC": 64.55024755911863
+  },
+  "0830_NY_bar_abs_move_vs_average": 1.3131314225059236,
+  "daily_kurtosis": 27.73529064418805,
+  "median_quote_volume_per_15m": 82597923.8545,
+  "median_atr_pct_15m": 0.3422886314402768
+ },
+ "PAXG": {
+  "annualised_vol_pct": 25.126094993938608,
+  "weekday_vol_pct": 25.578115278486475,
+  "weekend_vol_pct": 23.960645120174306,
+  "weekend_volume_share_pct": 15.180799874732418,
+  "vol_by_session_pct": {
+   "Asia 00-07 UTC": 23.867488223003793,
+   "Europe 07-13 UTC": 25.404515241686536,
+   "US 13-21 UTC": 28.03874154119933,
+   "Late 21-24 UTC": 22.744320082222945
+  },
+  "0830_NY_bar_abs_move_vs_average": 1.6731793753358586,
+  "daily_kurtosis": 10.642230768195727,
+  "median_quote_volume_per_15m": 23308.4974,
+  "median_atr_pct_15m": 0.14126717318088006
+ },
+ "XAU_PERP": {
+  "annualised_vol_pct": 28.268559384943064,
+  "weekday_vol_pct": 32.50260706521087,
+  "weekend_vol_pct": 12.608911935506686,
+  "weekend_volume_share_pct": 6.021763952369694,
+  "vol_by_session_pct": {
+   "Asia 00-07 UTC": 32.868475404265354,
+   "Europe 07-13 UTC": 31.390983594182863,
+   "US 13-21 UTC": 36.287604074046044,
+   "Late 21-24 UTC": 21.176344326768252
+  },
+  "0830_NY_bar_abs_move_vs_average": 1.9677023225458792,
+  "daily_kurtosis": 6.454566983638578,
+  "median_quote_volume_per_15m": 6828103.5333,
+  "median_atr_pct_15m": 0.15603364083024443
+ },
+ "proxy_check": {
+  "paxg_vs_gold_perp_basis_bps_p5_p50_p95": [
+   -65.71202019061744,
+   -14.695258931418099,
+   45.86677062972042
+  ],
+  "corr_15m": 0.9655177396992383,
+  "corr_4h": 0.9839191811070656,
+  "btc_gold_corr_4h": 0.30047596565361756
+ }
+}
