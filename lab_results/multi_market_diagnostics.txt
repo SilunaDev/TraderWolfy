@@ -1,0 +1,19 @@
+Diagnostics run after the locked selection result; exploratory, no decisions changed.
+SELECTION 2010-2019, mean R by class (gross / net)
+S0_random p=1.0000 {'bond': (0.015, -0.127), 'energy': (0.026, -0.033), 'fx': (0.02, -0.061), 'grain': (-0.026, -0.121), 'index': (0.016, -0.049), 'metal': (-0.002, -0.077)} gross>0: 18 gold {'net': -0.002, 'gross': 0.047, 'trades': 471, 'total_r': -0.737}
+S1_keltner p=1.0000 {'bond': (0.049, -0.094), 'energy': (0.034, -0.025), 'fx': (0.04, -0.042), 'grain': (-0.009, -0.104), 'index': (-0.022, -0.086), 'metal': (-0.027, -0.101)} gross>0: 17 gold {'net': 0.047, 'gross': 0.097, 'trades': 497, 'total_r': 23.563}
+S2_all_vote p=1.0000 {'bond': (0.041, -0.102), 'energy': (0.052, -0.007), 'fx': (0.0, -0.081), 'grain': (-0.048, -0.143), 'index': (-0.013, -0.077), 'metal': (-0.022, -0.096)} gross>0: 14 gold {'net': 0.021, 'gross': 0.07, 'trades': 385, 'total_r': 8.223}
+S3_trend_vote p=0.9998 {'bond': (0.062, -0.083), 'energy': (0.018, -0.04), 'fx': (0.04, -0.043), 'grain': (-0.023, -0.118), 'index': (-0.014, -0.08), 'metal': (-0.012, -0.087)} gross>0: 19 gold {'net': 0.055, 'gross': 0.105, 'trades': 392, 'total_r': 21.587}
+S4_keltner_trend p=1.0000 {'bond': (0.069, -0.076), 'energy': (-0.004, -0.063), 'fx': (0.05, -0.031), 'grain': (-0.076, -0.173), 'index': (-0.032, -0.1), 'metal': (0.008, -0.066)} gross>0: 18 gold {'net': 0.132, 'gross': 0.181, 'trades': 296, 'total_r': 38.964}
+S5_ml_combo p=1.0000 {'bond': (0.15, -0.002), 'energy': (-0.02, -0.078), 'fx': (-0.023, -0.11), 'grain': (-0.035, -0.139), 'index': (-0.07, -0.135), 'metal': (0.032, -0.046)} gross>0: 14 gold {'net': -0.007, 'gross': 0.051, 'trades': 114, 'total_r': -0.84}
+          net  gross  trades  total_r
+XAUUSD  0.047  0.097   497.0   23.563
+WTI     0.041  0.084   504.0   20.500
+GBPJPY  0.034  0.111   494.0   16.673
+AUDJPY  0.026  0.095   472.0   12.175
+BRENT   0.014  0.061   488.0    7.040
+USDCHF  0.006  0.094   489.0    3.128
+EURGBP  0.001  0.099   504.0    0.572
+GBPUSD -0.000  0.084   515.0   -0.047
+S6 diagnostic, no financing, gross {'weeks': 523, 'p': 0.846, 'annual': -0.008, 'annual_ci': [-0.022, 0.007], 'sharpe': -0.257}
+S6 diagnostic, no financing, spread {'weeks': 523, 'p': 0.974, 'annual': -0.014, 'annual_ci': [-0.029, 0.0], 'sharpe': -0.478}

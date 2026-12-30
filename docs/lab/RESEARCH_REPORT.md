@@ -11,6 +11,11 @@ Data to 29 December 2026. All results are simulated. Nothing here is financial a
 5. **Volatility is predictable; direction was not.** A simple HAR model beat GARCH, EWMA, yesterday's value and a constant on both markets, including with 2026 added.
 6. **One gold result deserves a forward test, not trust.** v1 on the gold perpetual in 2026 made +0.25R per trade before costs on a weekday calendar (167 trades, 95% range +0.07 to +0.43). This check was not planned in advance, covers one year, and did not appear in the 2020 to 2024 gold proxy (-0.04R, 666 trades).
 
+7. **Added later: the gold lead failed on real XAU/USD history.** On 2010 to 2025 prices the unchanged v1 rules lost 0.04R per trade at 1 bps per side (3,076 trades, 95% range -0.09 to -0.003) and were positive in 6 of 16 years. The pass rule was written before the test. Conclusion 6 is therefore most likely one good year.
+
+8. **No other method passed on real gold either**, and the closest one, the 4-hour Keltner breakout, then failed on 30 other markets.
+9. **Combining methods did not help.** Votes, a trend filter and a machine-learning mix all lost across 30 markets. See the multi-market test.
+
 ## Data
 
 | Dataset | Period | What it is | What it is not |
@@ -20,7 +25,7 @@ Data to 29 December 2026. All results are simulated. Nothing here is financial a
 | XAU_PERP | Dec 2025 to Dec 2026 | Binance gold perpetual | XAU/USD spot, COMEX futures or a CFD |
 
 Files are checksum-verified. BTC and XAU_PERP have no missing bars; PAXG has 93. Missing bars are never filled in.
-True spot or CFD XAU/USD history was not obtained: Dukascopy answered HTTP 429, and it was not pursued further. This is the largest gap in the gold work.
+XAU/USD spot history was not available for the main study (Dukascopy answered HTTP 429). It was added afterwards for one confirmatory test only, described below.
 
 ## Method
 
@@ -72,7 +77,7 @@ Average result per trade before costs, development data, all timeframes and both
 | *Placebos (random entries, invented ratios)* | -0.006 | Reference point |
 
 - **Fibonacci time zones:** turning points were no more common at Fibonacci counts than at other counts (p = 0.38 BTC, 0.71 gold).
-- **Elliott Wave:** not tested. Its wave counts have no agreed objective rule, so a fair test was not possible.
+- **Elliott Wave:** only a strict, simplified version was tested, and it failed (see the last batch). Wave counting by eye was not tested, because it has no agreed objective rule.
 - **Supply and demand zones** are represented by order-block and support/resistance retests, not tested separately.
 - **Order book imbalance, spread and depth:** recorded live only. No free long history was available.
 
@@ -100,6 +105,87 @@ Taker imbalance points in opposite directions on two instruments that track the 
 
 **Daily trend ensemble (long/short, volatility-targeted)** returned +14% on BTC and +20% on PAXG in 2026 while holding lost money. Its Sharpe ranges include zero (BTC -1.1 to +2.9; PAXG -0.7 to +3.3), and it lost on PAXG in development. Inconclusive.
 
+## Gold history test, 2010 to 2025
+
+399,965 real XAU/USD 15-minute bars. Rules, costs and the pass mark were fixed first in `lab_results/gold_history_spec.json`; full results are in `lab_results/gold_history.json`.
+
+| Cost per side | Result per trade | Total |
+|---|---|---|
+| 0 | +0.03R (-0.01 to +0.07) | +90R |
+| 0.5 bps | -0.01R (-0.05 to +0.03) | -23R |
+| **1 bps (pass mark)** | **-0.04R (-0.09 to -0.003)** | **-135R** |
+| 2 bps | -0.12R (-0.16 to -0.08) | -361R |
+
+Random entries averaged -0.01R before costs. The rules are at best marginally better than random, and by less than a normal spread. Worst losing stretch at 1 bps: -183R.
+
+## Gold methods test, 2010 to 2025
+
+Rules were fixed first in `lab_results/gold_methods_spec.json`. 29 price-only methods on three timeframes (87 tests) were run on 2010 to 2019 at 1 bps per side. Methods needing real volume were excluded.
+
+- One test had p < 0.05; chance alone would give about four. None passed the multiple-testing correction.
+- The best result of all came from an invented Fibonacci ratio used as a control.
+- On 15 minutes, every family lost after costs.
+
+The top three went to the final period, 2020 to 2025, once:
+
+| Finalist | Trades | Net result per trade | Adjusted p | Verdict |
+|---|---|---|---|---|
+| Keltner breakout, 4h | 288 | +0.15R (-0.01 to +0.30) | 0.068 | Narrow miss |
+| Donchian 55, 1h | 775 | +0.02R (-0.06 to +0.11) | 0.60 | Fail |
+| HMA slope, 1h | 841 | 0.00R (-0.09 to +0.09) | 0.60 | Fail |
+
+The daily long/short trend rule also missed (Sharpe 0.79, range -0.06 to 1.68). It returned +89%, against +185% for simply holding gold.
+
+**Keltner follow-up (exploratory, decided after seeing the result; `gold_keltner_followup.json`):**
+
+- Positive in all three periods: +0.08R (2010 to 2019), +0.15R (2020 to 2025), +0.41R (2026 gold perpetual, 38 trades, range +0.09 to +0.71).
+- Against random entries with the same mix of buys and sells, about 5% did as well in each of the first two periods.
+- Most of the profit came from buys. Sells made +0.02R, then lost 0.07R.
+- On BTC it lost in 2025. Overnight financing is not included; trades last about 22 four-hour bars.
+- The 2026 check was an additional look at holdout data under a new purpose, and is logged as such.
+- It trades about once a week, so forward evidence will build slowly.
+
+2020 to 2025 was not fully unseen: the same methods had been run earlier on a gold token covering most of those years.
+
+## Multi-market test, 2010 to 2026
+
+Rules were fixed first in `lab_results/multi_market_spec.json`. Data: 31 OANDA markets, 4-hour bars. Costs include spread and 3% a year financing. Gold is excluded from the totals because the idea came from gold.
+
+| Strategy, 2010 to 2019 | Trades | Before costs | After costs | Markets positive |
+|---|---|---|---|---|
+| Random entries (control) | 13,454 | +0.013R | -0.069R | 4/30 |
+| Keltner breakout | 14,336 | +0.015R | -0.066R | 6/30 |
+| All methods voting | 11,019 | 0.000R | -0.082R | 4/30 |
+| Trend methods voting | 11,056 | +0.017R | -0.066R | 4/30 |
+| Keltner with daily trend filter | 8,961 | +0.012R | -0.070R | 6/30 |
+| Machine-learning mix | 3,634 | -0.011R | -0.097R | 4/30 |
+| Daily trend portfolio | n/a | -0.8% a year | -3.3% a year | 2/30 |
+
+None passed. The least bad, trend voting, went to 2020 to 2026 once as exploratory: 7,812 trades, -0.059R, 5/30 markets positive. **Fail.** Random entries made -0.068R there.
+
+- Costs are not the only cause: before costs, the results are close to random entries.
+- With financing included, Keltner on gold in 2010 to 2019 falls from +0.08R to +0.05R. A real effect would be expected to show in related markets; silver, platinum and copper as a group lost.
+- The filtered Keltner looked better on gold in 2010 to 2019 (+0.13R, 296 trades). That is one of many market and strategy pairs, so it is not evidence, and its later years were not opened.
+- The financing rate and spreads are assumptions. Commodity and index CFD prices may not match any one broker.
+
+## Last batch: candlesticks, divergence, harmonics, Elliott, Gann HiLo, sessions
+
+Rules were fixed first in `lab_results/last_batch_spec.json`. 21 methods, 93 tests: 57 on gold (15 minutes, 1 hour, 4 hours) and 36 pooled over the 30 other markets (1 hour, 4 hours). Spread and financing included.
+
+- **2010 to 2019:** none of the 93 tests reached p < 0.05; chance alone would give about five. On the 30 other markets every method lost.
+- **Final check:** nothing qualified on the other markets. On gold, the inside bar break (4h) went forward as exploratory (p = 0.24).
+- **It formally passed on 2020 to 2025:** 261 trades, +0.21R, p = 0.003, 6 of 6 years positive.
+- **It then failed the stress test** (`inside_bar_followup.json`, exploratory):
+  - Starting the 4-hour candles one, two or three hours later gave -0.02R, +0.04R and -0.04R. A second price source gave -0.09R, +0.02R and -0.03R.
+  - On 2026 data it lost: 40 trades, -0.08R (range -0.40 to +0.25).
+  - It lost on all 30 other markets in 2010 to 2019, on both timeframes.
+
+Conclusion: the formal pass is reported, but it is not treated as an edge. The locked rules should have included the candle start time check.
+
+Not tested: Gann angles (they depend on chart scaling), wave counting by eye, and news other than an approximate US jobs-report rule.
+
+**Method searching on this data ends here.** Further searches would mostly find luck.
+
 ## Models
 
 Logistic regression, top-8 feature selection, Bayesian ridge, random forest, XGBoost, LightGBM, CatBoost, GRU, LSTM, Transformer and an ensemble were trained walk-forward to predict 8-hour direction.
@@ -119,10 +205,10 @@ Logistic regression, top-8 feature selection, Bayesian ridge, random forest, XGB
 
 ## Limitations
 
-- No spot or CFD XAU/USD history. Gold conclusions rest on proxies.
+- Real XAU/USD history was used for v1 and the price-only methods. Volume-based methods were tested only on gold proxies.
 - Textbook parameters only; other settings may differ, but searching them would add more false positives.
 - 15-minute bars hide the order of events inside a bar. The simulator assumes the worse case.
 - 2026 is now used. Any new idea needs future data, which is what the paper trader collects.
 - Machine-learning trades exclude funding.
-- `pine/astra_v2_research.pine` has not been compiled: that needs TradingView.
+- `pine/astra_v2_research.pine` compiled in TradingView on 30 December 2026. On FOREX.com XAUUSD 15m (5,000 bars from 30 September 2026) it showed 28 closed trades, 12 wins, +2.0R before costs, +0.9R at 1 bps per side and -3.7R at 5 bps. That is a backtest, and far too few trades to judge.
 - **Live paper test, 30 December 2026:** a 35-minute session received all six expected candle closes with no reconnects. It logged one virtual gold short, which matched a later recomputation and was still open at the end. An earlier session that day received no candles because of a connection bug, since fixed. A continuous run followed. This shows the system works, not that a strategy does. Record: `lab_results/live_session.json`.

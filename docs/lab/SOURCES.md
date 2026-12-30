@@ -31,6 +31,10 @@ Repository details were read from the GitHub API on 30 December 2026. No code wa
 
 Why a small custom simulator: the project needed one engine shared by backtest and paper trading, with permissive licensing and rules simple enough to test line by line.
 
+## Gold history
+
+[XAUUSD 2009 to 2026](https://huggingface.co/datasets/vichetkao/xauusd_dataset_2026) by Kao Vichet, built from HistData.com and [Pcitycrypto/xauusd](https://huggingface.co/datasets/Pcitycrypto/xauusd) (CC BY 4.0). HistData has its own terms, so the file is not redistributed here.
+
 ## Papers
 
 Bibliographic details were confirmed through Crossref. The notes on papers marked * come from general knowledge of the work; the full texts were not re-read for this project.
@@ -65,3 +69,7 @@ Bibliographic details were confirmed through Crossref. The notes on papers marke
 - No peer-reviewed study of SMC order blocks or fair value gaps was found.
 - [Order Block Statistics](https://www.tradingview.com/script/yFmy3VBi-Order-Block-OB-Statistics-Real-Win-Rate-vs-Random-Levels/) and [SMC rules on four years of gold](https://www.mql5.com/en/blogs/post/785104) are practitioner tests that report no edge. Neither is peer reviewed.
 - Pine behaviour: [TradingView on repainting](https://www.tradingview.com/pine-script-docs/concepts/repainting/).
+
+## Multi-market prices
+
+Hourly OANDA bars from the `OANDA_*` datasets at https://huggingface.co/bunqi. No licence or documentation is given, so the files are not redistributed. Gold was checked against the XAU/USD history: hourly return correlation 0.996, median price gap 1.25 bps.

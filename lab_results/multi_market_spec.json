@@ -1,0 +1,18 @@
+{"written": "2026-12-30, after checking only file format and prices, before running any strategy on these markets",
+ "data": "Hourly OANDA bars, 31 markets in astra_lab/data/multi_market.py (list and costs fixed there), resampled to 4h UTC",
+ "selection_period": "2010-2019", "final_period": "2020-01-01 to the last bar in December 2026, run once",
+ "gold": "XAUUSD is reported separately and EXCLUDED from every pass/fail decision, because the lead came from gold",
+ "costs": "per-market bps per side as listed, plus 3% a year financing on the full position for every calendar day held, long or short",
+ "exits": "stop 2.5 ATR, target 1.5R, 96-bar limit; one position per market and strategy",
+ "strategies": {
+  "S1_keltner": "the unchanged 4h Keltner breakout",
+  "S2_all_vote": "each price-only method votes its latest signal direction for up to 96 bars; enter when the average vote of all methods crosses +0.3 / -0.3",
+  "S3_trend_vote": "same, trend and volatility-breakout methods only, crossing +0.6 / -0.6",
+  "S4_keltner_trend": "S1 only when it agrees with the previous day's daily trend (sign of mean of 28/90/180-day momentum signs)",
+  "S5_ml_combo": "ridge regression on all votes plus the daily trend, pooled over markets, predicting the next 24-bar move in ATR; refitted each year on past years only (first use 2013); enter when the prediction crosses the training 5% / 95% quantile",
+  "S6_daily_trend": "28/90/180-day long/short trend, each market scaled to equal volatility, equal weight across markets",
+  "S0_random": "placebo: random entries with S1's frequency"},
+ "statistic": "portfolio of all markets except gold: weekly sum of net R by exit week (S6: weekly return), block bootstrap",
+ "advance": "S1-S6 with Holm-adjusted one-sided p<0.10 in selection; if none, the best single one is taken forward and labelled exploratory",
+ "final_pass": "Holm-adjusted p<0.05 on the final period AND at least 60% of the markets positive",
+ "no_tuning": true}

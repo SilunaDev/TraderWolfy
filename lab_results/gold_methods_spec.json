@@ -1,0 +1,9 @@
+{"written": "2026-12-30, before any of these methods was run on this dataset",
+ "data": "XAUUSD 15m UTC history; volume-based, order-flow, Wyckoff and derivatives methods excluded because the data has no real volume",
+ "selection_period": "2010-2019", "final_period": "2020-2025 (finalists only, run once)",
+ "caveat": "2020-2025 is not fully unseen: the same methods were earlier tested on a gold token (PAXG) from Aug 2020, where none passed. v1 was already tested on all years.",
+ "timeframes": ["15min", "1h", "4h"], "exits": "stop 2.5 ATR, target 1.5R, 96-bar limit, same as every earlier test", "cost_bps_per_side": 1.0,
+ "finalists": "all with Benjamini-Hochberg q<=0.10 on one-sided t-test p-values of net R; if fewer than 3, top up to 3 by lowest p among those with net R > 0 and at least 100 trades (labelled exploratory). Placebos cannot be finalists.",
+ "daily_rule": "tsmom_ensemble_ls is a finalist regardless, because it was the most interesting survivor earlier",
+ "final_pass": "Holm-adjusted p<0.05 AND net R > 0 in at least 4 of 6 years. For the daily rule: lower 95% Sharpe bound > 0",
+ "no_tuning": true}

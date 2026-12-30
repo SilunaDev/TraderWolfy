@@ -1,0 +1,11 @@
+{"written": "2026-12-30, before the data was tested",
+ "question": "Do the unchanged ASTRA v1 entry rules have an edge on real XAU/USD outside 2026?",
+ "data": "XAUUSD 15m UTC, 2009-2026-01 (HistData + Pcitycrypto via vichetkao/xauusd_dataset_2026)",
+ "rules": "baseline.signals unchanged; next-bar-open entry; stop 2.5 ATR; target 1.5R; 96-bar limit; stop first; one trade at a time",
+ "primary_period": "2010-01-01 to 2025-12-31",
+ "primary_cost_bps_per_side": 1.0,
+ "other_costs_bps_per_side": [0, 0.5, 2, 3.5],
+ "pass": "95% block-bootstrap interval of mean net R entirely above 0 AND positive in at least 10 of 16 years",
+ "fail": "mean net R at or below 0",
+ "otherwise": "inconclusive",
+ "no_tuning": "no parameter will be changed after seeing this result"}

@@ -1,0 +1,59 @@
+{
+ "label": "EXPLORATORY follow-up, decided after seeing the final-period result",
+ "periods": {
+  "2010-2019": {
+   "long": {
+    "trades": 247,
+    "net_r": 0.126
+   },
+   "short": {
+    "trades": 227,
+    "net_r": 0.024
+   },
+   "mean_bars_held": 22.7,
+   "by_cost_bps": {
+    "0": 0.094,
+    "1": 0.077,
+    "2": 0.061,
+    "3.5": 0.035
+   },
+   "worst_drawdown_r": -15.9,
+   "random_same_mix": {
+    "mean": -0.013,
+    "share_at_least_as_good": 0.048
+   }
+  },
+  "2020-2025": {
+   "long": {
+    "trades": 163,
+    "net_r": 0.31
+   },
+   "short": {
+    "trades": 125,
+    "net_r": -0.068
+   },
+   "mean_bars_held": 22.0,
+   "by_cost_bps": {
+    "0": 0.161,
+    "1": 0.146,
+    "2": 0.13,
+    "3.5": 0.107
+   },
+   "worst_drawdown_r": -17.3,
+   "random_same_mix": {
+    "mean": 0.032,
+    "share_at_least_as_good": 0.055
+   }
+  }
+ },
+ "2026_gold_perp": {
+  "trades": 38,
+  "win_rate": 0.579,
+  "net_r": 0.406,
+  "ci": [
+   0.09,
+   0.71
+  ],
+  "total_r": 15.4
+ }
+}

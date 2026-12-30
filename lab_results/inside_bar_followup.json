@@ -1,0 +1,174 @@
+{
+ "label": "EXPLORATORY stress test of the one last-batch pass (inside bar break, XAUUSD 4h)",
+ "offsets": {
+  "2010-2019": {
+   "histdata+0h": [
+    441,
+    0.044
+   ],
+   "histdata+1h": [
+    399,
+    -0.055
+   ],
+   "histdata+2h": [
+    429,
+    -0.039
+   ],
+   "histdata+3h": [
+    428,
+    -0.061
+   ],
+   "oanda+0h": [
+    465,
+    0.022
+   ],
+   "oanda+1h": [
+    422,
+    -0.125
+   ],
+   "oanda+2h": [
+    459,
+    -0.066
+   ],
+   "oanda+3h": [
+    447,
+    -0.094
+   ]
+  },
+  "2020-2025": {
+   "histdata+0h": [
+    261,
+    0.218
+   ],
+   "histdata+1h": [
+    239,
+    -0.017
+   ],
+   "histdata+2h": [
+    231,
+    0.042
+   ],
+   "histdata+3h": [
+    249,
+    -0.04
+   ],
+   "oanda+0h": [
+    270,
+    0.168
+   ],
+   "oanda+1h": [
+    242,
+    -0.092
+   ],
+   "oanda+2h": [
+    240,
+    0.016
+   ],
+   "oanda+3h": [
+    260,
+    -0.027
+   ]
+  },
+  "2026": {
+   "oanda+0h": [
+    40,
+    -0.077
+   ],
+   "oanda+1h": [
+    34,
+    -0.064
+   ],
+   "oanda+2h": [
+    33,
+    -0.117
+   ],
+   "oanda+3h": [
+    44,
+    -0.265
+   ]
+  }
+ },
+ "detail": {
+  "2010-2019": {
+   "trades": 465,
+   "win_rate": 0.428,
+   "net_r": 0.022,
+   "ci": [
+    -0.064,
+    0.11
+   ],
+   "total_r": 10.4,
+   "worst_drawdown_r": -12.2,
+   "random_same_mix_mean": -0.048,
+   "share_random_as_good": 0.124,
+   "long": [
+    239,
+    0.092
+   ],
+   "short": [
+    226,
+    -0.051
+   ],
+   "by_cost_bps": {
+    "0.0": 0.041,
+    "1.0": 0.022,
+    "2.0": 0.004,
+    "3.5": -0.024
+   }
+  },
+  "2020-2025": {
+   "trades": 270,
+   "win_rate": 0.489,
+   "net_r": 0.168,
+   "ci": [
+    0.028,
+    0.296
+   ],
+   "total_r": 45.5,
+   "worst_drawdown_r": -14.3,
+   "random_same_mix_mean": -0.016,
+   "share_random_as_good": 0.01,
+   "long": [
+    144,
+    0.303
+   ],
+   "short": [
+    126,
+    0.014
+   ],
+   "by_cost_bps": {
+    "0.0": 0.185,
+    "1.0": 0.168,
+    "2.0": 0.152,
+    "3.5": 0.128
+   }
+  },
+  "2026": {
+   "trades": 40,
+   "win_rate": 0.375,
+   "net_r": -0.077,
+   "ci": [
+    -0.4,
+    0.246
+   ],
+   "total_r": -3.1,
+   "worst_drawdown_r": -10.8,
+   "random_same_mix_mean": 0.01,
+   "share_random_as_good": 0.668,
+   "long": [
+    21,
+    -0.311
+   ],
+   "short": [
+    19,
+    0.182
+   ],
+   "by_cost_bps": {
+    "0.0": -0.068,
+    "1.0": -0.077,
+    "2.0": -0.086,
+    "3.5": -0.099
+   }
+  }
+ }
+}
